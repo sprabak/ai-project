@@ -1,0 +1,86 @@
+/* ---------- Scrollbars: hidden, scrolling still works ---------- */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.chat-body,
+.chat-history {
+  overflow-y: auto;
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* old Edge */
+}
+.chat-body::-webkit-scrollbar,
+.chat-history::-webkit-scrollbar {
+  display: none;               /* Chrome, Edge, Safari */
+}
+
+/* ---------- Fit everything inside the screen ---------- */
+.nexus-app { height: 100dvh; overflow: hidden; }
+.main-content { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.welcome { margin: auto; flex-shrink: 0; }   /* centers without cutting off the top */
+.messages-container { width: 100%; }
+
+.sidebar { height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; }
+.chat-history { flex: 1; min-height: 0; }
+.sidebar-bottom { flex-shrink: 0; }
+
+/* ---------- Animations ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+@keyframes glow {
+  50% { box-shadow: 0 0 28px rgba(168, 0, 255, 0.65); }
+}
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%           { transform: translateY(-6px); opacity: 1; }
+}
+@keyframes pulse {
+  50% { opacity: 0.3; }
+}
+
+/* Welcome screen */
+.welcome-icon { animation: float 3s ease-in-out infinite, glow 3s ease-in-out infinite; }
+.welcome h1 { animation: rise 0.5s ease backwards; }
+.welcome > p { animation: rise 0.5s ease 0.1s backwards; }
+
+/* Cards appear one by one */
+.suggestion-card {
+  animation: rise 0.5s ease backwards;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.suggestion-card:nth-child(1) { animation-delay: 0.20s; }
+.suggestion-card:nth-child(2) { animation-delay: 0.28s; }
+.suggestion-card:nth-child(3) { animation-delay: 0.36s; }
+.suggestion-card:nth-child(4) { animation-delay: 0.44s; }
+.suggestion-card:hover {
+  transform: translateY(-5px);
+  border-color: #a855f7;
+  box-shadow: 0 10px 30px rgba(168, 85, 247, 0.25);
+}
+
+/* Chat */
+.message-row { animation: rise 0.3s ease backwards; }
+.typing-bubble span { animation: bounce 1.2s infinite; }
+.typing-bubble span:nth-child(2) { animation-delay: 0.15s; }
+.typing-bubble span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Buttons and status */
+.new-chat, .send-btn { transition: transform 0.2s, box-shadow 0.2s; }
+.new-chat:hover, .send-btn:not(:disabled):hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(168, 0, 255, 0.5);
+}
+.online-dot { animation: pulse 1.8s ease-in-out infinite; }
+
+/* Respect the "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
