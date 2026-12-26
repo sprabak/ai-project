@@ -1,0 +1,66 @@
+/* Covers the screen but never blocks clicks */
+.xmas {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -30px;
+  color: #dbeafe;
+  text-shadow: 0 0 4px #60a5fa;
+  animation: xmas-fall linear infinite;
+}
+
+@keyframes xmas-fall {
+  to { transform: translate(40px, 110vh) rotate(360deg); }
+}
+
+.xmas-lights {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px;
+  border-top: 2px solid #166534;
+}
+
+.xmas-lights span {
+  width: 8px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px 3px currentColor;
+  animation: xmas-twinkle 1.4s ease-in-out infinite;
+}
+
+@keyframes xmas-twinkle {
+  50% { opacity: 0.25; box-shadow: none; }
+}
+
+.xmas-greeting {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  white-space: nowrap;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: #b91c1c;
+  color: white;
+  font-weight: 600;
+  transform: translateX(-50%);
+  animation: xmas-greet 6s ease forwards;
+}
+
+/* Greeting drops in, then disappears so it doesn't cover the header */
+@keyframes xmas-greet {
+  0% { opacity: 0; transform: translate(-50%, -20px); }
+  10%, 80% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; visibility: hidden; transform: translate(-50%, -20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake { display: none; }
+  .xmas-lights span { animation: none; }
+}

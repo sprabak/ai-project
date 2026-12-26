@@ -4,6 +4,7 @@ import {
   Paperclip, Trash2, PanelLeftClose, Copy, Check, Zap, Code, Brain, Image
 } from "lucide-react";
 import "./animations.css";
+import ChristmasEffects from "./ChristmasEffects";
 
 const API_URL = "http://127.0.0.1:5000";
 const STORAGE_KEY = "nexus_ai_chats";
@@ -185,6 +186,7 @@ export default function App() {
 
   return (
     <div className="nexus-app">
+      <ChristmasEffects />
 
       {/* SIDEBAR */}
       <aside className={`sidebar ${sidebar ? "sidebar-open" : "sidebar-closed"}`}>
